@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:koza_sample/pages/onboarding/OnboardingGoals.dart';
 import 'package:koza_sample/widgets/scaffolds/ForYouScaffold.dart';
 import 'package:koza_sample/widgets/scaffolds/OnboardingScaffold.dart';
 

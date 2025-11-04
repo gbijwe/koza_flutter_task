@@ -22,6 +22,9 @@ class _OnboardingGoalsState extends State<OnboardingGoals> {
     "Others",
   ];
 
+  // Set to store selected items
+  Set<String> selectedItems = {};
+
   @override
   Widget build(BuildContext context) {
     return OnboardingScaffold(
@@ -63,10 +66,14 @@ class _OnboardingGoalsState extends State<OnboardingGoals> {
               shape: Border(bottom: BorderSide(color: Color(0x1610051A))),
               selectedColor: Theme.of(context).colorScheme.primary,
               trailing: Checkbox(
-                value: true,
+                value: selectedItems.contains(item),
                 onChanged: (bool? value) {
                   setState(() {
-                    value != value;
+                    if (value == true) {
+                      selectedItems.add(item);
+                    } else {
+                      selectedItems.remove(item);
+                    }
                   });
                 },
               ),
