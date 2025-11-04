@@ -12,6 +12,7 @@ class OnboardingBio extends StatefulWidget {
 
 class _OnboardingBioState extends State<OnboardingBio> {
   late TextEditingController _bioController;
+  late TextEditingController _customHobbyController;
   int _wordCount = 0;
 
   final List<String> _allHobbies = [
@@ -32,11 +33,11 @@ class _OnboardingBioState extends State<OnboardingBio> {
 
   final String _sampleBio =
       "A compassionate and dedicated caregiver with a strong background in providing personalized care. Skilled in patience, empathy, communication, and time management, with basic medical knowledge and the ability to remain calm under pressure.";
-
   @override
   void initState() {
     super.initState();
     _bioController = TextEditingController(text: _sampleBio);
+    _customHobbyController = TextEditingController();
     _wordCount = _sampleBio.split(' ').length;
     _bioController.addListener(_updateWordCount);
   }
@@ -45,6 +46,7 @@ class _OnboardingBioState extends State<OnboardingBio> {
   void dispose() {
     _bioController.removeListener(_updateWordCount);
     _bioController.dispose();
+    _customHobbyController.dispose();
     super.dispose();
   }
 
@@ -146,11 +148,14 @@ class _OnboardingBioState extends State<OnboardingBio> {
                         final bool isSelected = _selectedHobbies.contains(
                           hobby,
                         );
-                        return InkWell(
+                        return GestureDetector(
                           onTap: () {
                             setState(() {
                               if (isSelected) {
                                 _selectedHobbies.remove(hobby);
+                                if (!_allHobbies.contains(hobby)) {
+                                  _allHobbies.remove(hobby);
+                                }
                               } else {
                                 _selectedHobbies.add(hobby);
                               }
@@ -193,6 +198,16 @@ class _OnboardingBioState extends State<OnboardingBio> {
                     ),
                   ),
                   TextField(
+                    controller: _customHobbyController,
+                    onSubmitted: (value) {
+                      if (value.trim().isNotEmpty) {
+                        setState(() {
+                          _allHobbies.add(value.trim());
+                          _selectedHobbies.add(value.trim());
+                          _customHobbyController.clear();
+                        });
+                      }
+                    },
                     decoration: InputDecoration(
                       hintText: 'Write your own...',
                       hintStyle: TextStyle(color: Colors.grey[400]),
@@ -211,7 +226,7 @@ class _OnboardingBioState extends State<OnboardingBio> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
             Text(
               'Your comfortable language',
               style: GoogleFonts.ptSans(
