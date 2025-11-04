@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:koza_sample/pages/onboarding/OnboardingAddress.dart';
 import 'package:koza_sample/widgets/scaffolds/ForYouScaffold.dart';
 import 'package:koza_sample/widgets/scaffolds/OnboardingScaffold.dart';
 
@@ -78,7 +79,8 @@ class _OnboardingBioState extends State<OnboardingBio> {
           children: [
             Text(
               "Write about your bio",
-              style: GoogleFonts.sora(
+              style: TextStyle(
+                fontFamily: 'Optima',
                 fontSize: 30,
                 fontWeight: FontWeight.w700,
               ),
@@ -272,7 +274,7 @@ class _OnboardingBioState extends State<OnboardingBio> {
             ElevatedButton(
               onPressed: () {
                 Navigator.of(context).push(
-                  MaterialPageRoute(builder: (context) => ForYouScaffold()),
+                  MaterialPageRoute(builder: (context) => OnboardingAddress()),
                 );
               },
               style: ElevatedButton.styleFrom(

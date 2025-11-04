@@ -57,7 +57,7 @@ class _OnboardingGoalsState extends State<OnboardingGoals> {
         children: [
           Text(
             "What goals do you want to achieve with your home care aid?",
-            style: GoogleFonts.sora(fontSize: 30, fontWeight: FontWeight.w700),
+            style: TextStyle(fontFamily:'Optima', fontSize: 30, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 10),
           for (String item in items) ...[

@@ -3,7 +3,7 @@ import 'package:icons_plus/icons_plus.dart';
 import 'package:koza_sample/widgets/progressDots.dart';
 
 class OnboardingScaffold extends StatefulWidget {
-  const OnboardingScaffold({this.appbar, required this.child, this.fab, required this.totalPages, required this.currentPage, this.bottomNavigationBar, this.backgroundColor, super.key});
+  const OnboardingScaffold({this.appbar, required this.child, this.fab, required this.totalPages, required this.currentPage, this.bottomNavigationBar, this.backgroundColor, this.icon, super.key});
 
   final Widget child;
   final AppBar? appbar;
@@ -12,6 +12,7 @@ class OnboardingScaffold extends StatefulWidget {
   final int currentPage;
   final Widget? bottomNavigationBar;
   final Color? backgroundColor;
+  final Icon? icon;
 
   @override
   State<OnboardingScaffold> createState() => _OnboardingScaffoldState();
@@ -42,7 +43,7 @@ class _OnboardingScaffoldState extends State<OnboardingScaffold> {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Icon(OctIcons.goal, size: 20),
+                    child: widget.icon ?? Icon(OctIcons.goal, size: 20),
                   ),
                 ),
                 SizedBox(width: 10),

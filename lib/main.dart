@@ -12,7 +12,8 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: LandingPage(),
-      theme: ThemeData.from(
+      theme: ThemeData(
+        // fontFamily: 'Optima',
         colorScheme: ColorScheme.light(
           primary: Color(0xFFCA9130),
           onPrimary: Color(0xFFFAF4EA),

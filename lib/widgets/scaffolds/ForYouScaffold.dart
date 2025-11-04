@@ -57,14 +57,16 @@ class _ForYouScaffoldState extends State<ForYouScaffold> {
                         children: [
                           Text(
                             'Hello, ',
-                            style: GoogleFonts.sora(
+                            style: TextStyle(
+                              fontFamily: 'Optima',
                               fontSize: 22,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
                           Text(
                             'Gitesh',
-                            style: GoogleFonts.sora(
+                            style: TextStyle(
+                              fontFamily: 'Optima',
                               fontSize: 22,
                               fontWeight: FontWeight.w700,
                             ),
@@ -287,7 +289,8 @@ class _ForYouScaffoldState extends State<ForYouScaffold> {
                       children: [
                         Text(
                           caregiver['name'],
-                          style: GoogleFonts.sora(
+                          style: TextStyle(
+                            fontFamily: 'Optima',
                             fontSize: 22,
                             fontWeight: FontWeight.w400,
                             color: Colors.white,
@@ -305,7 +308,8 @@ class _ForYouScaffoldState extends State<ForYouScaffold> {
                         const SizedBox(height: 8),
                         Text(
                           caregiver['rate'],
-                          style: GoogleFonts.sora(
+                          style: TextStyle(
+                            fontFamily: 'Optima',
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
